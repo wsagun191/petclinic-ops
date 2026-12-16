@@ -58,6 +58,14 @@ pipeline {
         }
     }
 }
+            stage('Run') {
+    steps {
+        script {
+            runCommand('docker rm -f burger-petclinic', true)
+            runCommand("docker run -d --name burger-petclinic -p 127.0.0.1:8090:8080 -e MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health ${env.DOCKER_IMAGE}")
+        }
+    }
+}
     post {
         always {
             junit testResults: 'app/target/surefire-reports/*.xml', allowEmptyResults: true
